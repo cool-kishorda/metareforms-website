@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USCDI Impact Brief | Meta Reforms</title>
+<meta name="description" content="Draft USCDI V8 impact brief and version-gap briefs: every change, what it means for certification, value sets and FHIR, delivered within days.">
+<!-- Shared by direct link only: not in the site menu, not indexed. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/meta-reforms-icon-tile.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/meta-reforms-icon-tile-32.png">
+<meta name="theme-color" content="#0B3C5D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#0B3C5D; --navy-2:#082c45; --teal:#1D7874; --teal-l:#5CC2B8; --teal-xl:#8FD6CF; --amber:#D9961A; --ink:#14213d; --muted:#4a5875; --bg:#f4f7f9; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Inter, "Segoe UI", system-ui, sans-serif; color:var(--ink); background:#fff; line-height:1.6; -webkit-font-smoothing:antialiased; }
+a { color:var(--teal); }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+.hero { background:radial-gradient(1200px 500px at 85% -10%, rgba(92,194,184,.22), transparent 60%), linear-gradient(160deg, var(--navy-2), var(--navy) 60%, #0f4a70); color:#fff; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+nav .logo img { height:64px; width:auto; display:block; }
+nav .back { color:#dbe9f1; text-decoration:none; font-weight:500; font-size:15px; }
+.hero-body { padding:30px 0 60px; max-width:900px; }
+.eyebrow { color:var(--teal-xl); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+h1 { font-size:clamp(32px, 4.6vw, 52px); line-height:1.1; font-weight:800; letter-spacing:-.02em; margin:14px 0 16px; }
+h1 .acc { color:var(--teal-l); }
+.lead { font-size:clamp(17px, 2vw, 20px); color:#d4e3ec; text-wrap:pretty; }
+section { padding:56px 0; }
+section.alt { background:var(--bg); }
+.kicker { color:var(--teal); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+h2 { font-size:clamp(26px, 3.2vw, 36px); line-height:1.15; font-weight:800; letter-spacing:-.015em; margin:10px 0 12px; }
+.intro { color:var(--muted); font-size:17px; max-width:820px; text-wrap:pretty; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:28px; }
+.grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-top:28px; }
+.card { background:#fff; border:1px solid #e3e9ef; border-radius:16px; padding:26px; }
+section.alt .card { border-color:transparent; box-shadow:0 8px 24px rgba(11,60,93,.06); }
+.card h3 { font-size:18px; margin-bottom:6px; }
+.card p, .card li { color:var(--muted); font-size:15.5px; }
+.card ul { padding-left:18px; margin-top:8px; } .card li { margin-bottom:4px; }
+.num { width:34px; height:34px; border-radius:50%; background:rgba(29,120,116,.12); color:var(--teal); font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+/* Pricing */
+.price { display:flex; flex-direction:column; }
+.price .tier { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); }
+.price .amt { font-size:36px; font-weight:800; color:var(--navy); line-height:1.1; margin:6px 0 2px; }
+.price .amt small { font-size:15px; font-weight:600; color:var(--muted); }
+.price ul { flex:1; margin:14px 0 20px; }
+.price.feat { border:2px solid var(--teal); box-shadow:0 14px 36px rgba(29,120,116,.14); position:relative; }
+.badge { position:absolute; top:-12px; left:24px; background:var(--teal); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px; }
+.btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15.5px; }
+.btn-navy { background:var(--navy); color:#fff; } .btn-navy:hover { background:#0e4a73; }
+.btn-teal { background:var(--teal); color:#fff; } .btn-teal:hover { background:#17635f; }
+.btn-line { border:1.5px solid var(--navy); color:var(--navy); } .btn-line:hover { background:var(--navy); color:#fff; }
+.fine { font-size:13px; color:#6b7a99; margin-top:10px; }
+.sample { display:flex; gap:24px; align-items:center; background:#fff; border-radius:16px; padding:22px 26px; margin-top:24px; box-shadow:0 8px 24px rgba(11,60,93,.06); flex-wrap:wrap; justify-content:space-between; }
+.sample p { color:var(--muted); max-width:640px; }
+.faq { margin-top:24px; display:grid; gap:12px; max-width:860px; }
+.faq details { background:#fff; border:1px solid #e3e9ef; border-radius:12px; padding:14px 18px; }
+.faq summary { font-weight:600; cursor:pointer; }
+.faq p { color:var(--muted); margin-top:8px; font-size:15.5px; }
+.disc { background:var(--bg); border-radius:12px; padding:14px 18px; color:var(--muted); font-size:14px; margin-top:28px; }
+footer { padding:8px 0 36px; color:#6b7a99; font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+footer img { height:60px; width:auto; }
+@media (max-width:860px) {
+  .grid2, .grid3 { grid-template-columns:1fr; }
+  nav .logo img { height:52px; }
+  section { padding:44px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/" aria-label="Meta Reforms home"><img src="assets/meta-reforms-logo-reversed.svg" alt="Meta Reforms" width="273" height="64"></a>
+      <a class="back" href="/">metareforms.com &rarr;</a>
+    </nav>
+    <div class="hero-body">
+      <div class="eyebrow">USCDI Impact Brief</div>
+      <h1>Draft USCDI V8: know what changes, <span class="acc">within days.</span></h1>
+      <p class="lead">When ONC publishes draft V8, we deliver a short, checked report within 3 business days: every change, what it means for certification, value sets and FHIR, and what to raise before the comment deadline.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="kicker">What you get</div>
+      <h2>The analysis, not just the list</h2>
+      <p class="intro">Anyone can compare two versions. The brief tells your team what the changes mean and what to do about them.</p>
+      <div class="grid3">
+        <div class="card"><h3>Every change, combined</h3><p>New, renamed, moved and removed elements, tracked by ISP ID so renames never break the history. The full list comes as a CSV.</p></div>
+        <div class="card"><h3>Word-level definition changes</h3><p>Every rewritten definition shown word by word, with obligation changes (&ldquo;must&rdquo; &rarr; &ldquo;may&rdquo;) highlighted and cosmetic edits set aside.</p></div>
+        <div class="card"><h3>Impact by audience</h3><p>What each change means for certification, terminology and value sets, FHIR profiles and exchange, plus a comment-period guide.</p></div>
+      </div>
+      <div class="sample">
+        <p><b>See the format first.</b> Our free sample covers an older upgrade path (V3 &rarr; V4): the same structure, depth and checks you&rsquo;ll get for V8 or for your own path.</p>
+        <a class="btn btn-line" href="https://uscdi-ai-dashboard.netlify.app/sample-impact-brief-v3-to-v4.pdf" target="_blank" rel="noopener">Free sample (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="pricing">
+    <div class="wrap">
+      <div class="kicker">Pricing</div>
+      <h2>Pre-order the draft V8 brief</h2>
+      <p class="intro">Pre-order now and receive the brief within 3 business days of ONC publishing draft V8. If draft V8 isn&rsquo;t published by <b>June 30, 2027</b>, you get a full refund.</p>
+      <div class="grid3">
+        <div class="card price">
+          <div class="tier">V8 Brief</div>
+          <div class="amt">$1,500</div>
+          <ul>
+            <li>PDF report (8&ndash;12 pages)</li>
+            <li>CSV of every change</li>
+            <li>Comment-period guide</li>
+            <li>Delivered within 3 business days</li>
+          </ul>
+          <!-- Card payment link (Stripe/Square) can replace this invoice request later. -->
+          <a class="btn btn-navy" href="mailto:kishor@metareforms.com?subject=V8%20Brief%20pre-order%3A%20invoice%20request&amp;body=Hello%2C%0A%0AWe%27d%20like%20to%20pre-order%20the%20V8%20Brief%20%28%241%2C500%29.%20Please%20send%20an%20invoice.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Request an invoice</a>
+        </div>
+        <div class="card price feat">
+          <span class="badge">Most useful</span>
+          <div class="tier">V8 Brief + Walkthrough</div>
+          <div class="amt">$3,000</div>
+          <ul>
+            <li>Everything in the V8 Brief</li>
+            <li>60-minute call with your team</li>
+            <li>Q&amp;A on your systems and comments</li>
+            <li>Priority delivery</li>
+          </ul>
+          <!-- Card payment link (Stripe/Square) can replace this invoice request later. -->
+          <a class="btn btn-teal" href="mailto:kishor@metareforms.com?subject=V8%20Brief%20%2B%20Walkthrough%20pre-order%3A%20invoice%20request&amp;body=Hello%2C%0A%0AWe%27d%20like%20to%20pre-order%20the%20V8%20Brief%20%2B%20Walkthrough%20%28%243%2C000%29.%20Please%20send%20an%20invoice.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Request an invoice</a>
+        </div>
+        <div class="card price">
+          <div class="tier">Version-gap brief</div>
+          <div class="amt">From $1,500</div>
+          <ul>
+            <li>Your own path, for example V3 &rarr; V7</li>
+            <li>Every release in between, combined</li>
+            <li>Impact notes for your team</li>
+            <li>Available now</li>
+          </ul>
+          <a class="btn btn-line" href="mailto:kishor@metareforms.com?subject=Version-gap%20brief%20quote&amp;body=Hello%2C%0A%0AWe%27d%20like%20a%20quote%20for%20a%20version-gap%20brief.%0A%0AFrom%20version%3A%0ATo%20version%3A%0AName%3A%0AOrganization%3A%0ARole%3A%0A%0AThank%20you!">Request a quote</a>
+        </div>
+      </div>
+      <p class="fine">We send an invoice payable by card or bank transfer (ACH), usually within one business day. Need a W-9 or a purchase order? Mention it in your request or email <a href="mailto:kishor@metareforms.com?subject=USCDI%20brief%20invoice%20request">kishor@metareforms.com</a>. Custom mapping against your own data dictionary, value sets or FHIR profiles is quoted per project.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>Three steps</h2>
+      <div class="grid3">
+        <div class="card"><div class="num">1</div><h3>Request an invoice</h3><p>Tell us which brief you&rsquo;d like. We send an invoice, payable by card or bank transfer, and confirm the expected timing.</p></div>
+        <div class="card"><div class="num">2</div><h3>ONC publishes draft V8</h3><p>We run our checked pipeline on the draft as soon as it appears on ONC&rsquo;s Interoperability Standards Platform.</p></div>
+        <div class="card"><div class="num">3</div><h3>Brief delivered</h3><p>PDF and CSV by email within 3 business days. Walkthrough customers book their call at the same time.</p></div>
+      </div>
+
+      <div class="faq">
+        <details><summary>Is this an official ONC product?</summary><p>No. It&rsquo;s an independent analysis by Meta Reforms, based on the draft that ONC publishes. It&rsquo;s not affiliated with or endorsed by ASTP/ONC, and it&rsquo;s not regulatory or legal advice.</p></details>
+        <details><summary>What if ONC publishes draft V8 late, or not at all?</summary><p>Your brief is delivered within 3 business days of whenever draft V8 appears. If it hasn&rsquo;t been published by June 30, 2027, we refund you in full, or you can switch to a version-gap brief instead.</p></details>
+        <details><summary>How is the analysis checked?</summary><p>AI agents do the extraction and comparison, elements are matched across versions by their ISP ID, every count is reconciled with ONC&rsquo;s published documents, and a person reviews every finding before delivery.</p></details>
+        <details><summary>Can I share the brief inside my organization?</summary><p>Yes. Each purchase covers internal use across your organization. Please don&rsquo;t redistribute it outside your organization.</p></details>
+        <details><summary>Can you cover the version we&rsquo;re certified on?</summary><p>Yes. That&rsquo;s the version-gap brief: tell us your starting version and target version, and we&rsquo;ll combine every release in between.</p></details>
+      </div>
+
+      <div class="disc">An independent analysis by Meta Reforms. Not affiliated with or endorsed by ASTP/ONC. Based on public data from ONC&rsquo;s Interoperability Standards Platform.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/meta-reforms-logo-color.svg" alt="Meta Reforms" width="256" height="60">
+    <span>&copy; 2026 Meta Reforms &middot; <a href="mailto:kishor@metareforms.com">kishor@metareforms.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
