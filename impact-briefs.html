@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USCDI Impact Brief | Meta Reforms</title>
-<meta name="description" content="Draft USCDI V8 impact brief and version-gap briefs: every change, what it means for certification, value sets and FHIR, delivered within days.">
+<meta name="description" content="USCDI impact briefs for your upgrade path, for example V3 to V6 or V3 to V7: every change, what it means for certification, value sets and FHIR, and an action plan by team.">
 <!-- Shared by direct link only: not in the site menu, not indexed. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="assets/meta-reforms-icon-tile.svg">
@@ -69,9 +69,12 @@ footer img { height:60px; width:auto; }
   nav .logo img { height:52px; }
   section { padding:44px 0; }
 }
+.path .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); background:rgba(29,120,116,.1); border-radius:999px; padding:2px 10px; margin-bottom:10px; }
+.path h3 { font-size:22px; }
 </style>
 </head>
 <body>
+<!-- Shared by direct link only (private emails). Replaces v8-brief.html (Dec 13, 2026). -->
 
 <header class="hero">
   <div class="wrap">
@@ -81,8 +84,8 @@ footer img { height:60px; width:auto; }
     </nav>
     <div class="hero-body">
       <div class="eyebrow">USCDI Impact Brief</div>
-      <h1>Draft USCDI V8: know what changes, <span class="acc">within days.</span></h1>
-      <p class="lead">When ONC publishes draft V8, we deliver a short, checked report within 3 business days: every change, what it means for certification, value sets and FHIR, and what to raise before the comment deadline.</p>
+      <h1>Upgrading your USCDI version? Know exactly what changes, <span class="acc">and what to do.</span></h1>
+      <p class="lead">A short, checked report for your upgrade path, for example V3 &rarr; V6 or V3 &rarr; V7: every change across every release in between, what it means for certification, value sets and FHIR, and an action plan for each team.</p>
     </div>
   </div>
 </header>
@@ -90,84 +93,95 @@ footer img { height:60px; width:auto; }
 <main>
   <section>
     <div class="wrap">
+      <div class="kicker">Your path</div>
+      <h2>Start from the version you&rsquo;re on</h2>
+      <p class="intro">Most teams are moving from USCDI V3. We combine every release on your path into one view, so nothing in an interim release is missed.</p>
+      <div class="grid2">
+        <div class="card path"><span class="tag">Certifiable now</span><h3>V3 &rarr; V6</h3><p>ONC&rsquo;s 2026 Standards Version Advancement Process approved USCDI V6, with US Core 9.0.0, for voluntary certification from August 29, 2026. For teams planning this year&rsquo;s certification work.</p></div>
+        <div class="card path"><span class="tag">One step ahead</span><h3>V3 &rarr; V7</h3><p>USCDI V7, the latest final version (July 2026), adds 27 elements and two classes on top of V6. For teams that want to plan past the next certification cycle.</p></div>
+      </div>
+      <p class="fine">Any other path works too: tell us your starting and target versions.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
       <div class="kicker">What you get</div>
       <h2>The analysis, not just the list</h2>
       <p class="intro">Anyone can compare two versions. The brief tells your team what the changes mean and what to do about them.</p>
       <div class="grid3">
-        <div class="card"><h3>Every change, combined</h3><p>New, renamed, moved and removed elements, tracked by ISP ID so renames never break the history. The full list comes as a CSV.</p></div>
-        <div class="card"><h3>Word-level definition changes</h3><p>Every rewritten definition shown word by word, with obligation changes (&ldquo;must&rdquo; &rarr; &ldquo;may&rdquo;) highlighted and cosmetic edits set aside.</p></div>
-        <div class="card"><h3>Impact by audience</h3><p>What each change means for certification, terminology and value sets, FHIR profiles and exchange, plus a comment-period guide.</p></div>
+        <div class="card"><h3>Every change, combined</h3><p>New, renamed, moved and removed elements across every release on your path, tracked by ISP ID so renames never break the history. The full list comes as a CSV.</p></div>
+        <div class="card"><h3>Word-level definition changes</h3><p>Every rewritten definition shown word by word, with meaning and obligation changes (&ldquo;must&rdquo; &rarr; &ldquo;may&rdquo;) highlighted and cosmetic edits set aside.</p></div>
+        <div class="card"><h3>Impact and an action plan</h3><p>What each change means for certification, terminology and value sets, and exchange; where it lands in FHIR and US Core; and who does what first.</p></div>
       </div>
       <div class="sample">
-        <p><b>See the format first.</b> Our free sample covers an older upgrade path (V3 &rarr; V4): the same structure, depth and checks you&rsquo;ll get for V8 or for your own path.</p>
+        <p><b>See the format first.</b> Our free sample covers V3 &rarr; V4: the same structure, depth and checks you&rsquo;ll get for your own path.</p>
         <a class="btn btn-line" href="https://uscdi-ai-dashboard.netlify.app/sample-impact-brief-v3-to-v4.pdf" target="_blank" rel="noopener">Free sample (PDF)</a>
       </div>
     </div>
   </section>
 
-  <section class="alt" id="pricing">
+  <section id="pricing">
     <div class="wrap">
       <div class="kicker">Pricing</div>
-      <h2>Pre-order the draft V8 brief</h2>
-      <p class="intro">Pre-order now and receive the brief within 3 business days of ONC publishing draft V8. If draft V8 isn&rsquo;t published by <b>June 30, 2027</b>, you get a full refund.</p>
+      <h2>Choose your brief</h2>
+      <p class="intro">Each brief covers one path and is delivered within 5 business days of your order.</p>
       <div class="grid3">
         <div class="card price">
-          <div class="tier">V8 Brief</div>
+          <div class="tier">Version-gap brief</div>
           <div class="amt">$1,500</div>
           <ul>
-            <li>PDF report (8&ndash;12 pages)</li>
-            <li>CSV of every change</li>
-            <li>Comment-period guide</li>
-            <li>Delivered within 3 business days</li>
+            <li>Your path, e.g. V3 &rarr; V6 or V3 &rarr; V7</li>
+            <li>PDF report and CSV of every change</li>
+            <li>FHIR and US Core mapping</li>
+            <li>Action plan by team</li>
           </ul>
-          <!-- Card payment link (Stripe/Square) can replace this invoice request later. -->
-          <a class="btn btn-navy" href="mailto:kishor@metareforms.com?subject=V8%20Brief%20pre-order%3A%20invoice%20request&amp;body=Hello%2C%0A%0AWe%27d%20like%20to%20pre-order%20the%20V8%20Brief%20%28%241%2C500%29.%20Please%20send%20an%20invoice.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Request an invoice</a>
+          <!-- Card payment link (Stripe/Square) can replace this request later. -->
+          <a class="btn btn-navy" href="mailto:kishor@metareforms.com?subject=Version-gap%20brief%3A%20quote%20request&amp;body=Hello%2C%0A%0AWe%27d%20like%20a%20version-gap%20brief.%0A%0AFrom%20version%20%28e.g.%20V3%29%3A%0ATo%20version%20%28e.g.%20V6%20or%20V7%29%3A%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Request a quote</a>
         </div>
         <div class="card price feat">
           <span class="badge">Most useful</span>
-          <div class="tier">V8 Brief + Walkthrough</div>
-          <div class="amt">$3,000</div>
+          <div class="tier">Version-gap brief + walkthrough</div>
+          <div class="amt">$2,500</div>
           <ul>
-            <li>Everything in the V8 Brief</li>
+            <li>Everything in the version-gap brief</li>
             <li>60-minute call with your team</li>
-            <li>Q&amp;A on your systems and comments</li>
-            <li>Priority delivery</li>
+            <li>Q&amp;A on your systems and mappings</li>
           </ul>
-          <!-- Card payment link (Stripe/Square) can replace this invoice request later. -->
-          <a class="btn btn-teal" href="mailto:kishor@metareforms.com?subject=V8%20Brief%20%2B%20Walkthrough%20pre-order%3A%20invoice%20request&amp;body=Hello%2C%0A%0AWe%27d%20like%20to%20pre-order%20the%20V8%20Brief%20%2B%20Walkthrough%20%28%243%2C000%29.%20Please%20send%20an%20invoice.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Request an invoice</a>
+          <a class="btn btn-teal" href="mailto:kishor@metareforms.com?subject=Version-gap%20brief%20%2B%20walkthrough%3A%20quote%20request&amp;body=Hello%2C%0A%0AWe%27d%20like%20a%20version-gap%20brief%20with%20a%20walkthrough%20call.%0A%0AFrom%20version%20%28e.g.%20V3%29%3A%0ATo%20version%20%28e.g.%20V6%20or%20V7%29%3A%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Request a quote</a>
         </div>
         <div class="card price">
-          <div class="tier">Version-gap brief</div>
-          <div class="amt">From $1,500</div>
+          <div class="tier">Draft V8 brief</div>
+          <div class="amt">$1,000</div>
           <ul>
-            <li>Your own path, for example V3 &rarr; V7</li>
-            <li>Every release in between, combined</li>
-            <li>Impact notes for your team</li>
-            <li>Available now</li>
+            <li>When ONC publishes draft V8 (targeted for January 2027)</li>
+            <li>What changes, and what to raise in the comment period</li>
+            <li>$500 if you already have a version-gap brief</li>
           </ul>
-          <a class="btn btn-line" href="mailto:kishor@metareforms.com?subject=Version-gap%20brief%20quote&amp;body=Hello%2C%0A%0AWe%27d%20like%20a%20quote%20for%20a%20version-gap%20brief.%0A%0AFrom%20version%3A%0ATo%20version%3A%0AName%3A%0AOrganization%3A%0ARole%3A%0A%0AThank%20you!">Request a quote</a>
+          <a class="btn btn-line" href="mailto:kishor@metareforms.com?subject=Draft%20V8%20brief%3A%20request&amp;body=Hello%2C%0A%0AWe%27re%20interested%20in%20the%20draft%20USCDI%20V8%20brief.%0A%0ADo%20you%20already%20have%20a%20version-gap%20brief%20from%20us%3F%20%28yes/no%29%3A%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0ABilling%20contact%20and%20address%3A%0APurchase%20order%20number%20%28if%20any%29%3A%0A%0AThank%20you%21">Ask about V8</a>
         </div>
       </div>
       <p class="fine">We send an invoice payable by card or bank transfer (ACH), usually within one business day. Need a W-9 or a purchase order? Mention it in your request or email <a href="mailto:kishor@metareforms.com?subject=USCDI%20brief%20invoice%20request">kishor@metareforms.com</a>. Custom mapping against your own data dictionary, value sets or FHIR profiles is quoted per project.</p>
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="wrap">
       <div class="kicker">How it works</div>
       <h2>Three steps</h2>
       <div class="grid3">
-        <div class="card"><div class="num">1</div><h3>Request an invoice</h3><p>Tell us which brief you&rsquo;d like. We send an invoice, payable by card or bank transfer, and confirm the expected timing.</p></div>
-        <div class="card"><div class="num">2</div><h3>ONC publishes draft V8</h3><p>We run our checked pipeline on the draft as soon as it appears on ONC&rsquo;s Interoperability Standards Platform.</p></div>
-        <div class="card"><div class="num">3</div><h3>Brief delivered</h3><p>PDF and CSV by email within 3 business days. Walkthrough customers book their call at the same time.</p></div>
+        <div class="card"><div class="num">1</div><h3>Tell us your path</h3><p>Your starting and target versions, and whether you&rsquo;d like a walkthrough call.</p></div>
+        <div class="card"><div class="num">2</div><h3>We send an invoice</h3><p>Payable by card or bank transfer. We confirm the delivery date at the same time.</p></div>
+        <div class="card"><div class="num">3</div><h3>Brief delivered</h3><p>PDF and CSV by email within 5 business days. Walkthrough customers book their call at the same time.</p></div>
       </div>
 
       <div class="faq">
-        <details><summary>Is this an official ONC product?</summary><p>No. It&rsquo;s an independent analysis by Meta Reforms, based on the draft that ONC publishes. It&rsquo;s not affiliated with or endorsed by ASTP/ONC, and it&rsquo;s not regulatory or legal advice.</p></details>
-        <details><summary>What if ONC publishes draft V8 late, or not at all?</summary><p>Your brief is delivered within 3 business days of whenever draft V8 appears. If it hasn&rsquo;t been published by June 30, 2027, we refund you in full, or you can switch to a version-gap brief instead.</p></details>
-        <details><summary>How is the analysis checked?</summary><p>AI agents do the extraction and comparison, elements are matched across versions by their ISP ID, every count is reconciled with ONC&rsquo;s published documents, and a person reviews every finding before delivery.</p></details>
+        <details><summary>Why V6?</summary><p>V6 is the newest USCDI version approved for certification: ONC&rsquo;s 2026 Standards Version Advancement Process made it available, with US Core 9.0.0, from August 29, 2026. V7 is final but not yet in that process.</p></details>
+        <details><summary>What about V8?</summary><p>ONC is targeting a draft of USCDI V8 for January 2027 and a final version for July 2027, so certification to V8 is further out. Your version-gap brief stays valid: V8 builds on V7. If you want the V8 changes when the draft lands, the draft V8 brief costs $500 for existing customers instead of $1,000.</p></details>
+        <details><summary>Is this an official ONC product?</summary><p>No. It&rsquo;s an independent analysis by Meta Reforms, based on the versions that ONC publishes. It&rsquo;s not affiliated with or endorsed by ASTP/ONC, and it&rsquo;s not regulatory or legal advice.</p></details>
+        <details><summary>How is the analysis checked?</summary><p>AI agents do the extraction and comparison, elements are matched across versions by their ISP ID, every count is reconciled with ONC&rsquo;s published documents, FHIR mappings are checked against the published US Core releases, and a person reviews every finding before delivery.</p></details>
         <details><summary>Can I share the brief inside my organization?</summary><p>Yes. Each purchase covers internal use across your organization. Please don&rsquo;t redistribute it outside your organization.</p></details>
-        <details><summary>Can you cover the version we&rsquo;re certified on?</summary><p>Yes. That&rsquo;s the version-gap brief: tell us your starting version and target version, and we&rsquo;ll combine every release in between.</p></details>
+        <details><summary>We&rsquo;re not on V3. Can you still help?</summary><p>Yes. Tell us your starting and target versions, from V1 to V7, and we&rsquo;ll combine every release in between.</p></details>
       </div>
 
       <div class="disc">An independent analysis by Meta Reforms. Not affiliated with or endorsed by ASTP/ONC. Based on public data from ONC&rsquo;s Interoperability Standards Platform.</div>
