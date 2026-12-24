@@ -36,6 +36,9 @@ nav .logo img { height:76px; width:auto; display:block; }
 nav ul { list-style:none; display:flex; gap:28px; }
 nav ul a { color:#dbe9f1; text-decoration:none; font-weight:500; font-size:16px; }
 nav ul a:hover { color:#fff; }
+nav ul { align-items:center; margin:0; padding:0; }
+nav ul a.pill { color:#fff; border:1.5px solid var(--amber); border-radius:999px; padding:6px 14px; }
+nav ul a.pill:hover { background:var(--amber); color:#1b1300; }
 .hero-body { padding:44px 0 72px; max-width:1040px; }
 .eyebrow { color:var(--teal-xl); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
 h1 { font-size:clamp(36px, 5.4vw, 64px); line-height:1.08; font-weight:800; letter-spacing:-.02em; margin:14px 0 18px; }
@@ -101,9 +104,15 @@ footer { padding:8px 0 36px; color:#6b7a99; font-size:14px; }
 footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
 footer img { height:76px; width:auto; }
 
+@media (max-width:360px) {
+  nav .logo img { height:36px !important; }
+  nav ul a.pill { font-size:13px !important; padding:4px 10px !important; }
+}
 @media (max-width:860px) {
-  nav ul { display:none; }
-  nav .logo img { height:58px; }
+  nav ul { display:flex; }
+  nav ul li:not(.pill-li) { display:none; }
+  nav ul a.pill { font-size:14px; padding:5px 12px; white-space:nowrap; }
+  nav .logo img { height:44px; }
   footer img { height:58px; }
   .work-body, .team, .brief-cta { grid-template-columns:1fr; gap:24px; }
   .work { padding:16px; }
@@ -123,7 +132,7 @@ footer img { height:76px; width:auto; }
       <a class="logo" href="/" aria-label="Meta Reforms home"><img src="assets/meta-reforms-logo-reversed.svg" alt="Meta Reforms" width="324" height="76"></a>
       <ul>
         <li><a href="#work">Our work</a></li>
-        <li><a href="impact-briefs.html">Impact briefs</a></li>
+        <li class="pill-li"><a class="pill" href="impact-briefs.html">Impact briefs</a></li>
         <li><a href="#approach">How we work</a></li>
         <li><a href="#team">About</a></li>
         <li><a href="#contact">Contact</a></li>
