@@ -72,6 +72,9 @@ section.alt .card { border-color:transparent; box-shadow:0 8px 24px rgba(11,60,9
 footer { padding:8px 0 36px; color:#6b7a99; font-size:14px; }
 footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
 footer img { height:60px; width:auto; }
+footer .privacy { display:block; font-size:12.5px; margin-top:8px; }
+#ownerStats { position:sticky; top:0; z-index:50; background:#f2b705; color:#0b3c5d; font-size:13.5px; padding:7px 16px; text-align:center; }
+#ownerStats b { font-weight:700; } #ownerStats .sep { opacity:.5; margin:0 8px; } #ownerStats .tag { opacity:.75; margin-right:8px; }
 @media (max-width:860px) {
   .grid2, .grid3 { grid-template-columns:1fr; }
   nav .logo img { height:52px; }
@@ -94,6 +97,7 @@ footer img { height:60px; width:auto; }
 </style>
 </head>
 <body>
+<div id="ownerStats" hidden></div>
 <!-- Public since Dec 24, 2026, linked from the homepage and the dashboard header. Replaces v8-brief.html (Dec 13, 2026). -->
 
 <header class="hero">
@@ -250,6 +254,7 @@ footer img { height:60px; width:auto; }
     <img src="assets/meta-reforms-logo-color.svg" alt="Meta Reforms" width="256" height="60">
     <span>&copy; 2026 Meta Reforms &middot; <a href="mailto:kishor@metareforms.com">kishor@metareforms.com</a></span>
   </div>
+  <div class="wrap"><span class="privacy">Privacy: no cookies, and we never ask for personal information. A random ID stored in your browser counts visits to this page.</span></div>
 </footer>
 <script>
 // Coming from the dashboard's Compare tab: ?from=V3&to=V7. Show the path and pre-fill the order emails.
@@ -280,6 +285,77 @@ footer img { height:60px; width:auto; }
     });
     a.setAttribute("href", parts[0] + "?" + params.join("&"));
   });
+})();
+</script>
+<script>
+// Anonymous visit counter (served by the dashboard site's /api/briefs-visits).
+//   A "visitor" is a browser, remembered by a random ID in localStorage.
+//   A new visit starts after 30 minutes away; how it began (dashboard, LinkedIn, search...) is noted once.
+//   Open this page once with ?nostat to stop counting this browser and show the owner bar; ?stat to resume.
+(function () {
+  var API = "https://uscdi-ai-dashboard.netlify.app/api/briefs-visits";
+  var KNOWN = ["dashboard", "linkedin", "search", "email", "website", "direct", "other"];
+  function source(q) {
+    var utm = (q.get("utm_source") || "").toLowerCase();
+    if (KNOWN.indexOf(utm) !== -1) return utm;
+    if (q.has("from")) return "dashboard";
+    var host = "";
+    try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    if (!host) return "direct";
+    if (host === "uscdi-ai-dashboard.netlify.app" || /--uscdi-ai-dashboard\.netlify\.app$/.test(host)) return "dashboard";
+    if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return "linkedin";
+    if (/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org)$/.test(host)) return "search";
+    if (/(^|\.)metareforms\.com$/.test(host)) return "website";
+    return "other";
+  }
+  function show(d) {
+    var el = document.getElementById("ownerStats");
+    if (!d) return;
+    var f = function (n) { return Number(n || 0).toLocaleString("en-US"); };
+    var pl = function (n, w) { return "<b>" + f(n) + "</b> " + w + (n === 1 ? "" : "s"); };
+    var html = '<span class="tag">Only you see this</span>';
+    if (!d.users) {
+      html += "No visitors counted yet";
+    } else {
+      var p = d.since.split("-");
+      html += pl(d.users, "unique visitor") + " &middot; " + pl(d.sessions, "visit") + " since " + p[1] + "/" + p[2] + "/" + p[0];
+      var delta = "";
+      if (d.usersLastWeek != null) {
+        var diff = d.usersThisWeek - d.usersLastWeek;
+        delta = " " + (diff > 0 ? "&#9650;" : diff < 0 ? "&#9660;" : "&#9654;") + f(Math.abs(diff));
+      }
+      html += '<span class="sep">|</span>This week: ' + pl(d.usersThisWeek, "visitor") + delta + " &middot; " + pl(d.sessionsThisWeek, "visit");
+      var src = Object.keys(d.sources || {}).sort(function (a, b) { return d.sources[b] - d.sources[a]; })
+        .map(function (k) { return k + " " + f(d.sources[k]); }).join(" &middot; ");
+      if (src) html += '<span class="sep">|</span>How visits began: ' + src;
+    }
+    el.innerHTML = html;
+    el.title = "Anonymous count: one visitor per browser; a new visit starts after 30 minutes away. "
+      + "This week = since Monday 12:00 AM Eastern; the arrow compares visitors with last week up to the same day and time. "
+      + "This browser is not counted (?nostat); open the page with ?stat to count it again.";
+    el.hidden = false;
+  }
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("nostat")) localStorage.setItem("mr_nostat", "1");
+    if (q.has("stat")) localStorage.removeItem("mr_nostat");
+    var automated = navigator.webdriver === true ||
+      /headless|bot\b|crawl|spider|slurp|lighthouse|pagespeed|prerender|screenshot/i.test(navigator.userAgent);
+    if (automated) return;
+    if (localStorage.getItem("mr_nostat") === "1") {
+      fetch(API).then(function (r) { return r.ok ? r.json() : null; }).then(show).catch(function () {});
+      return;
+    }
+    var uid = localStorage.getItem("mr_uid");
+    if (!uid) { uid = crypto.randomUUID(); localStorage.setItem("mr_uid", uid); }
+    var now = Date.now(), last = Number(localStorage.getItem("mr_last_seen") || 0);
+    localStorage.setItem("mr_last_seen", String(now));
+    fetch(API, {
+      method: "POST", keepalive: true,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ uid: uid, newSession: now - last > 30 * 60 * 1000, source: source(q) })
+    }).catch(function () {});
+  } catch (e) { /* storage blocked or offline: count nothing */ }
 })();
 </script>
 </body>
